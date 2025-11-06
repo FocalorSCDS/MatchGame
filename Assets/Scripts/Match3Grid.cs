@@ -31,6 +31,8 @@ public class Match3Grid : MonoBehaviour
     public int pigeontonBonusItemType = 5; // PizzaSlice = 5 (Element 5 in your prefabs)
     public int squeaksBonusItemType = 1; // Cap = 1 (Element 1 in your prefabs)
     public float bonusMultiplier = 2f; // 2x points for bonus items
+    public int healthRegenPerBonusItem = 10; // HP restored per bonus item matched
+    public int maxHealthRegenPercent = 20; // Maximum 20% of max health can be regenerated
     
     [Header("Trap Items")]
     public int blockerItemType = 6; // Paint Can = 6 (Element 6 - can't be matched)
@@ -50,6 +52,9 @@ public class Match3Grid : MonoBehaviour
     public int player1Health = 100; // Player 1 starting health
     public int player2Health = 100; // Player 2 starting health
     
+    private int player1MaxHealth = 100; // Player 1 max health for regen cap
+    private int player2MaxHealth = 100; // Player 2 max health for regen cap
+    
     private GameObject[,] grid;
     private HashSet<Vector2Int> blockerPositions = new HashSet<Vector2Int>(); // Track blocker positions
     private Vector2Int cursorPosition = new Vector2Int(0, 0);
@@ -64,6 +69,10 @@ public class Match3Grid : MonoBehaviour
     void Start()
     {
         grid = new GameObject[width, height];
+        
+        // Store max health values
+        player1MaxHealth = player1Health;
+        player2MaxHealth = player2Health;
         
         // DIAGNOSTIC CODE: Check all prefab item types
         Debug.Log($"=== CHECKING ALL ITEM PREFAB TYPES ===");
@@ -103,6 +112,8 @@ public class Match3Grid : MonoBehaviour
         Debug.Log($"Pigeonton (Player 1) bonus item: Type {pigeontonBonusItemType} (Pizza)");
         Debug.Log($"Squeaks (Player 2) bonus item: Type {squeaksBonusItemType} (Cap)");
         Debug.Log($"Bonus multiplier: {bonusMultiplier}x");
+        Debug.Log($"Health regen per bonus item: {healthRegenPerBonusItem} HP");
+        Debug.Log($"Max health regen cap: {maxHealthRegenPercent}% of max health");
         Debug.Log($"Paint Can Blocker: Type {blockerItemType} - Cannot be selected or matched!");
         
         if (enableDangerItems)
@@ -501,8 +512,8 @@ public class Match3Grid : MonoBehaviour
                     }
                 }
                 
-                // Calculate points with character bonuses (normal scoring still applies)
-                int totalPoints = CalculatePointsWithBonus(matches);
+                // Calculate points with character bonuses and handle health regeneration
+                int totalPoints = CalculatePointsAndHealthRegen(matches);
                 
                 // Add score to current player
                 if (currentPlayer == 1)
@@ -566,7 +577,7 @@ public class Match3Grid : MonoBehaviour
                         }
                     }
                     
-                    totalPoints = CalculatePointsWithBonus(matches);
+                    totalPoints = CalculatePointsAndHealthRegen(matches);
                     
                     if (currentPlayer == 1)
                         player1Score += totalPoints;
@@ -618,7 +629,7 @@ public class Match3Grid : MonoBehaviour
         }
     }
     
-    int CalculatePointsWithBonus(List<Vector2Int> matches)
+    int CalculatePointsAndHealthRegen(List<Vector2Int> matches)
     {
         // Determine which item type gets bonus for current player
         int bonusItemType = (currentPlayer == 1) ? pigeontonBonusItemType : squeaksBonusItemType;
@@ -635,17 +646,21 @@ public class Match3Grid : MonoBehaviour
         {
             if (grid[pos.x, pos.y] != null)
             {
-                int itemType = grid[pos.x, pos.y].GetComponent<Match3Item>().itemType;
-                Debug.Log($"  Position ({pos.x},{pos.y}): Item Type {itemType}");
-                
-                if (itemType == bonusItemType)
+                Match3Item itemComponent = grid[pos.x, pos.y].GetComponent<Match3Item>();
+                if (itemComponent != null)
                 {
-                    bonusItemCount++;
-                    Debug.Log($"    ^ BONUS ITEM! ({itemName})");
-                }
-                else
-                {
-                    regularItemCount++;
+                    int itemType = itemComponent.itemType;
+                    Debug.Log($"  Position ({pos.x},{pos.y}): Item Type {itemType}");
+                    
+                    if (itemType == bonusItemType)
+                    {
+                        bonusItemCount++;
+                        Debug.Log($"    ^ BONUS ITEM! ({itemName})");
+                    }
+                    else
+                    {
+                        regularItemCount++;
+                    }
                 }
             }
         }
@@ -663,6 +678,57 @@ public class Match3Grid : MonoBehaviour
         if (bonusItemCount > 0)
         {
             Debug.Log($"🎉 BONUS! Player {currentPlayer} matched {bonusItemCount} {itemName}(s) for +{bonusPoints - (bonusItemCount * pointsPerItem)} EXTRA points!");
+        }
+        
+        // HEALTH REGENERATION - Always check if bonus items were matched (even if count is 0 from line clears)
+        // Calculate actual healing based on bonus items found
+        if (bonusItemCount > 0)
+        {
+            int potentialHealthRegen = bonusItemCount * healthRegenPerBonusItem;
+            int actualHealthRegen = 0;
+            
+            if (currentPlayer == 1)
+            {
+                // Calculate max regen allowed (20% of max health)
+                int maxRegenCap = Mathf.RoundToInt(player1MaxHealth * (maxHealthRegenPercent / 100f));
+                int healthMissing = player1MaxHealth - player1Health;
+                
+                // Can only regen if player has taken damage
+                if (healthMissing > 0)
+                {
+                    // Apply regen, capped at 20% of max health
+                    actualHealthRegen = Mathf.Min(potentialHealthRegen, healthMissing, maxRegenCap);
+                    player1Health += actualHealthRegen;
+                    
+                    Debug.Log($"💚 HEALTH REGEN! Player 1 restored {actualHealthRegen} HP (matched {bonusItemCount} {itemName}(s))");
+                    Debug.Log($"   Player 1 Health: {player1Health}/{player1MaxHealth}");
+                }
+                else
+                {
+                    Debug.Log($"💚 Player 1 already at max health ({player1Health}/{player1MaxHealth}) - no regen needed");
+                }
+            }
+            else
+            {
+                // Calculate max regen allowed (20% of max health)
+                int maxRegenCap = Mathf.RoundToInt(player2MaxHealth * (maxHealthRegenPercent / 100f));
+                int healthMissing = player2MaxHealth - player2Health;
+                
+                // Can only regen if player has taken damage
+                if (healthMissing > 0)
+                {
+                    // Apply regen, capped at 20% of max health
+                    actualHealthRegen = Mathf.Min(potentialHealthRegen, healthMissing, maxRegenCap);
+                    player2Health += actualHealthRegen;
+                    
+                    Debug.Log($"💚 HEALTH REGEN! Player 2 restored {actualHealthRegen} HP (matched {bonusItemCount} {itemName}(s))");
+                    Debug.Log($"   Player 2 Health: {player2Health}/{player2MaxHealth}");
+                }
+                else
+                {
+                    Debug.Log($"💚 Player 2 already at max health ({player2Health}/{player2MaxHealth}) - no regen needed");
+                }
+            }
         }
         
         Debug.Log($"TOTAL: {totalPoints} points | P1: {player1Score + (currentPlayer == 1 ? totalPoints : 0)}, P2: {player2Score + (currentPlayer == 2 ? totalPoints : 0)}");
