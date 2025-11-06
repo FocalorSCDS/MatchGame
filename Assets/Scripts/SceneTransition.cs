@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class SceneTransition : MonoBehaviour
 {
-    public string nextSceneName = "BossBattle";
+    public string nextSceneName = "NextLevel";
     public float transitionDelay = 0.5f;
     
     void OnTriggerEnter(Collider other)

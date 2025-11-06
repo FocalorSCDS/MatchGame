@@ -268,7 +268,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 8c1bd7f6b07be0f44818cb7a286053e8, type: 2}
+  - {fileID: 2100000, guid: 7e1c4d9f6541e4127b11e55095bb74c9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -707,7 +707,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 95e00326d18ab8742a10897a595ed796, type: 2}
+  - {fileID: 2100000, guid: 7e1c4d9f6541e4127b11e55095bb74c9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -969,7 +969,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 757a4cd2be92d4219a3c866007c51041, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHP: 10
+  maxHP: 1000
   currentHP: 0
   bossHPText: {fileID: 1272373296}
   hpBarSlider: {fileID: 93888826}
@@ -1754,6 +1754,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Brick 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8392888733391547132, guid: abaa66cd0b22b46eeafab50c91db85a9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1fcb98d8f598a4cafa3409a5b87b0586, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2042,7 +2046,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 8c1bd7f6b07be0f44818cb7a286053e8, type: 2}
+  - {fileID: 2100000, guid: 7e1c4d9f6541e4127b11e55095bb74c9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3061,15 +3065,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 17ef352e2aaa32945bab16074b679ae5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 27.2
+      value: -117
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 17ef352e2aaa32945bab16074b679ae5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 45.7
+      value: -7
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 17ef352e2aaa32945bab16074b679ae5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 151
+      value: 236.1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 17ef352e2aaa32945bab16074b679ae5, type: 3}
       propertyPath: m_LocalRotation.w
@@ -8805,7 +8809,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: b6926cc7bfd263c45afd07620023e279, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 333a08b54ec5eec4f84f74d910ad751e, type: 2}
+      objectReference: {fileID: 2100000, guid: 0a54736af7a4f4bbaa578f4389d9ce23, type: 2}
     - target: {fileID: 919132149155446097, guid: b6926cc7bfd263c45afd07620023e279, type: 3}
       propertyPath: m_Name
       value: Room 2
@@ -9146,7 +9150,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: fc48ef472cae88c46b6f17b8aecc34aa, type: 2}
+  - {fileID: 2100000, guid: c7bb7bea390824bd5850b63e8a0b5dd3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -14144,7 +14148,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 8c1bd7f6b07be0f44818cb7a286053e8, type: 2}
+  - {fileID: 2100000, guid: 7e1c4d9f6541e4127b11e55095bb74c9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
