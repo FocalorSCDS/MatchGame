@@ -969,10 +969,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 757a4cd2be92d4219a3c866007c51041, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHP: 1000
+  maxHP: 10
   currentHP: 0
   bossHPText: {fileID: 1272373296}
   hpBarSlider: {fileID: 93888826}
+  nextSceneName: Apt
+  transitionDelay: 1
 --- !u!4 &428500334
 Transform:
   m_ObjectHideFlags: 0
