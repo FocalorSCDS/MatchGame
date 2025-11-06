@@ -10,7 +10,7 @@ public class SceneTransition : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            Debug.Log("🎯 Goal reached! Loading " + nextSceneName);
+            Debug.Log("Goal reached! Loading " + nextSceneName);
             Invoke("LoadNextScene", transitionDelay);
         }
     }
